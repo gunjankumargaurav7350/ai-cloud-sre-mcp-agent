@@ -13,9 +13,9 @@ Production-ready **Model Context Protocol (MCP)** server and **Autonomous Multi-
 
 ```
 [ Model Context Protocol (MCP) ]         [ Enterprise RAG Knowledge Base ]
-• Azure Resource Graph MCP               • CIS & ISO Compliance Vectors
-• Terraform State Query MCP              • Enterprise ADR Knowledge Base
-• K8s Cluster Telemetry MCP              • Cloud Architecture SOPs
+ï¿½ Azure Resource Graph MCP               ï¿½ CIS & ISO Compliance Vectors
+ï¿½ Terraform State Query MCP              ï¿½ Enterprise ADR Knowledge Base
+ï¿½ K8s Cluster Telemetry MCP              ï¿½ Cloud Architecture SOPs
                  \                      /
                   \                    /
                    v                  v
@@ -38,28 +38,47 @@ Production-ready **Model Context Protocol (MCP)** server and **Autonomous Multi-
 
 ---
 
-## ?? Setup & Integration
+## Step-by-Step Execution Guide
 
-```bash
-# 1. Install dependencies
-pip install -r requirements.txt
+### Prerequisites
+- **Python** `3.10+`
+- **Azure CLI** (`az`) for live Resource Graph / Monitor queries
 
-# 2. Start MCP server locally
-python src/mcp_server.py
-```
-
-Add to your **Antigravity IDE / Claude Desktop / Cursor** `mcp_config.json`:
-```json
-{
-  "mcpServers": {
-    "azure-devsecops-sre": {
-      "command": "python",
-      "args": ["src/mcp_server.py"]
-    }
-  }
-}
-```
-
+### Execution Steps
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/gunjankumargaurav7350/ai-cloud-sre-mcp-agent.git
+   cd ai-cloud-sre-mcp-agent
+   ```
+2. **Create a virtual environment & install dependencies**
+   ```bash
+   python -m venv .venv
+   # Windows: .venv\Scripts\activate | Linux/macOS: source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
+3. **Authenticate with Azure (for live tool calls)**
+   ```bash
+   az login
+   ```
+4. **Verify syntax & run the local MCP server**
+   ```bash
+   python -m py_compile src/mcp_server.py src/agent_swarm.py
+   python src/mcp_server.py
+   ```
+5. **Connect to Antigravity / Claude Desktop / Cursor**
+   Copy or merge [mcp_config.json](./mcp_config.json):
+   ```json
+   {
+     "mcpServers": {
+       "azure-devsecops-sre": {
+         "command": "python",
+         "args": ["src/mcp_server.py"]
+       }
+     }
+   }
+   ```
+6. **CI/CD Verification**
+   - Automated Python checks run via [.github/workflows/python-ci-cd.yml](./.github/workflows/python-ci-cd.yml) and [azure-pipelines.yml](./azure-pipelines.yml).
 ---
 
 ## ?? Author & Inquiries
