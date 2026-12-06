@@ -1,6 +1,6 @@
 """
 Enterprise Cloud SRE & DevSecOps Model Context Protocol (MCP) Server
-Author: Gunjan Kumar Gaurav (Senior Cloud & DevSecOps Consultant)
+Author: Gunjan Kumar Gaurav (Cloud and DevOps Engineer)
 """
 
 import json
